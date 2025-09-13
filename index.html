@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiplication Table - War Babar</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0d0d0d;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Animated background circles */
+    .background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 247, 255, 0.2);
+      animation: float 25s linear infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(110vh) scale(0.5); }
+      to { transform: translateY(-20vh) scale(1.2); }
+    }
+
+    /* Main container */
+    .container {
+      text-align: center;
+      width: 90%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    /* War Babar heading */
+    h1 {
+      font-size: 3em;
+      margin-bottom: 25px;
+      text-shadow: 0 0 15px #ff00ff, 0 0 25px #00f7ff;
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 20px #ff00ff, 0 0 30px #00f7ff; }
+      to { text-shadow: 0 0 25px #00ffcc, 0 0 40px #ff0099; }
+    }
+
+    /* Circular input menu */
+    .input-circle {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top left, #222, #000);
+      margin: 0 auto 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 30px rgba(0, 247, 255, 0.6),
+                  inset 0 0 20px rgba(255, 0, 255, 0.4);
+      transition: 0.3s;
+    }
+    .input-circle:hover {
+      box-shadow: 0 0 40px rgba(0, 247, 255, 0.9),
+                  inset 0 0 25px rgba(255, 0, 255, 0.6);
+      transform: scale(1.05);
+    }
+
+    .input-circle input, .input-circle button {
+      padding: 12px;
+      margin: 6px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1em;
+      text-align: center;
+    }
+
+    .input-circle input {
+      width: 170px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .input-circle button {
+      background: linear-gradient(135deg, #ff00cc, #3333ff);
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+    .input-circle button:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #00ffcc, #ff0099);
+    }
+
+    /* Table style */
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px;
+      font-size: 1.1em;
+    }
+    tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    tr:hover {
+      background: rgba(0, 247, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="background"></div>
+
+  <div class="container">
+    <h1>War Babar</h1>
+
+    <!-- Circle menu -->
+    <div class="input-circle">
+      <input type="number" id="numberInput" placeholder="Enter number">
+      <input type="number" id="limitInput" placeholder="Up to how much?">
+      <button onclick="generateTable()">Generate</button>
+    </div>
+
+    <div id="tableResult"></div>
+  </div>
+
+  <script>
+    // Generate floating circles in background
+    const bg = document.querySelector('.background');
+    for (let i = 0; i < 50; i++) {
+      const circle = document.createElement('div');
+      const size = Math.random() * 80 + 20;
+      circle.classList.add('circle');
+      circle.style.width = `${size}px`;
+      circle.style.height = `${size}px`;
+      circle.style.left = `${Math.random() * 100}vw`;
+      circle.style.animationDuration = `${15 + Math.random() * 20}s`;
+      circle.style.opacity = Math.random() * 0.6;
+      bg.appendChild(circle);
+    }
+
+    // Generate multiplication table
+    function generateTable() {
+      const number = parseInt(document.getElementById("numberInput").value);
+      const limit = parseInt(document.getElementById("limitInput").value);
+      const resultDiv = document.getElementById("tableResult");
+
+      if (isNaN(number) || isNaN(limit) || number <= 0 || limit <= 0) {
+        resultDiv.innerHTML = "<p style='color:red;'>⚠️ Please enter valid numbers!</p>";
+        return;
+      }
+
+      let tableHTML = "<table><tr><th>Expression</th><th>Result</th></tr>";
+      for (let i = 1; i <= limit; i++) {
+        tableHTML += `<tr><td>${number} × ${i}</td><td>${number * i}</td></tr>`;
+      }
+      tableHTML += "</table>";
+
+      resultDiv.innerHTML = tableHTML;
+    }
+  </script>
+</body>
+</html>
